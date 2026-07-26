@@ -4,7 +4,7 @@ function LocaleSwitcher() {
     const { i18n } = useTranslation();
 
     return (
-        <select
+        <select className="locale-switcher"
             value={i18n.resolvedLanguage}
             onChange={(e) => i18n.changeLanguage(e.target.value)}
         >

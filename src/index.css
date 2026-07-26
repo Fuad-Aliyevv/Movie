@@ -1,3 +1,5 @@
+
+
 * {
   margin: 0;
   padding: 0;
@@ -5,46 +7,78 @@
 }
 
 body {
-  background: #111;
+  background-color: #111;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
 }
 
+#root {
+  min-height: 100vh;
+}
+
+
+
 .header {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #1f1f1f;
   padding: 20px 60px;
+  background-color: #1f1f1f;
 }
+
+
 
 .logo h2 {
   color: #ff3d3d;
+  font-size: 24px;
 }
+
+
+
 
 .nav {
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 
 .nav a {
-  text-decoration: none;
   color: white;
-  font-size: 18px;
+  text-decoration: none;
+  font-size: 17px;
   transition: 0.3s;
 }
 
 .nav a:hover {
-  color: red;
+  color: #ff3d3d;
 }
 
-select {
-  padding: 8px 12px;
+
+
+
+.locale-switcher {
+  background-color: #222;
+  color: white;
+  border: 1px solid #444;
   border-radius: 6px;
-  border: none;
+  padding: 8px 12px;
+  font-size: 14px;
   cursor: pointer;
-  font-size: 16px;
+  outline: none;
 }
+
+.locale-switcher:hover {
+  border-color: #ff3d3d;
+}
+
+.locale-switcher option {
+  background-color: #222;
+  color: white;
+}
+
+
+
 
 .container {
   width: 90%;
@@ -55,33 +89,42 @@ select {
 
 .container h1 {
   margin-bottom: 25px;
+  font-size: 32px;
 }
+
+
 
 .container input {
   width: 350px;
-  padding: 12px;
+  max-width: 100%;
+  padding: 12px 15px;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
   outline: none;
+  font-size: 16px;
 }
+
+
 
 .movies {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 25px;
   margin-top: 40px;
 }
 
+
+
 .card {
-  background: #222;
+  background-color: #222;
   padding: 15px;
   border-radius: 12px;
   transition: 0.3s;
+  overflow: hidden;
 }
 
 .card:hover {
-  transform: scale(1.05);
+  transform: translateY(-5px);
 }
 
 .card img {
@@ -93,9 +136,92 @@ select {
 
 .card h3 {
   margin-top: 15px;
+  font-size: 18px;
 }
 
 .card p {
-  color: #bbb;
   margin-top: 8px;
+  color: #aaa;
+}
+
+
+
+@media (max-width: 992px) {
+
+  .header {
+    padding: 20px 30px;
+  }
+
+  .movies {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+
+
+@media (max-width: 768px) {
+
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .nav {
+    gap: 20px;
+  }
+
+  .movies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 576px) {
+
+  .header {
+    padding: 20px 15px;
+  }
+
+  .logo h2 {
+    font-size: 22px;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav a {
+    font-size: 16px;
+  }
+
+  .locale-switcher {
+    width: 150px;
+  }
+
+  .container {
+    width: 95%;
+    margin: 30px auto;
+  }
+
+  .container h1 {
+    font-size: 26px;
+  }
+
+  .container input {
+    width: 100%;
+  }
+
+  .movies {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card img {
+    height: 400px;
+  }
+
 }
